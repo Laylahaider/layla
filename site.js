@@ -239,21 +239,6 @@
 
 
 
-/* Keep contact links in About's main content; share the same CV download in other footers. */
-(() => {
-  const footerLinks = document.querySelector('footer .footer-links');
-  if (!footerLinks) return;
-  if (document.querySelector('main .link-row a[data-brand="cv"]')) {
-    footerLinks.querySelectorAll('a[data-brand="email"], a[data-brand="linkedin"]').forEach(link => link.remove());
-    if (!footerLinks.querySelector('a')) footerLinks.remove();
-    return;
-  }
-  if (footerLinks.querySelector('a[data-brand="cv"]')) return;
-  const template = document.createElement('template');
-  template.innerHTML = "<a class=\"arrow-link\" data-brand=\"cv\" download=\"Layla_Haider_CV.pdf\" href=\"assets/Layla_Haider_CV.pdf\">Download CV <span aria-hidden=\"true\">↗</span></a>";
-  footerLinks.prepend(template.content);
-})();
-
 /* Use vector arrows instead of Unicode glyphs, which can become emoji on mobile. */
 (() => {
   const paths = {
