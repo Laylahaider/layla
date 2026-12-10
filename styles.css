@@ -235,11 +235,11 @@ html,body{background-color:var(--paper);}
 
 
 /* Shared horizontal editorial galleries — quiet controls and a soft trailing edge. */
-.gallery-track{scrollbar-width:none;-ms-overflow-style:none;--gallery-fade:clamp(28px,5vw,72px);}
+.gallery-track{scrollbar-width:none;-ms-overflow-style:none;--gallery-fade:clamp(12px,1.8vw,26px);}
 .gallery-track::-webkit-scrollbar{display:none;}
 .gallery-track.gallery-has-next{
-  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),transparent 100%);
-  mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),rgba(0,0,0,.35) 100%);
+  mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),rgba(0,0,0,.35) 100%);
 }
 .gallery-controls{gap:4px;}
 .gallery-instruction{margin-right:14px;}
@@ -259,7 +259,7 @@ html,body{background-color:var(--paper);}
 .project-exhibition .project-desc{max-width:45ch;}
 .project-exhibition .paper-cover strong{font-size:clamp(18px,2.8vw,36px);}
 @media(max-width:760px){
-  .gallery-track{--gallery-fade:clamp(24px,8vw,42px);}
+  .gallery-track{--gallery-fade:clamp(10px,3vw,18px);}
   .gallery-controls button{width:44px;height:44px;}
   .project-exhibition .project.gallery-item{width:min(78vw,420px);}
   .project-exhibition .project h3{font-size:25px;}
