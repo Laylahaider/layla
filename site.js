@@ -236,3 +236,57 @@
   reduced.addEventListener('change',()=>{if(latched&&reduced.matches)complete();});
   if(colour.complete&&colour.naturalWidth)init();else colour.addEventListener('load',init,{once:true});
 })();
+
+
+/* Use vector arrows instead of Unicode glyphs, which can become emoji on mobile. */
+(() => {
+  const paths = {
+    '↗': 'M4 12L12 4M5 4h7v7',
+    '→': 'M2.5 8h11M9 3.5L13.5 8 9 12.5',
+    '←': 'M13.5 8h-11M7 3.5L2.5 8 7 12.5',
+    '↑': 'M8 13.5v-11M3.5 7L8 2.5 12.5 7',
+    '↓': 'M8 2.5v11M3.5 9L8 13.5 12.5 9',
+    '↘': 'M4 4l8 8M5 12h7V5',
+    '↖': 'M12 12L4 4m7 0H4v7',
+    '↙': 'M12 4l-8 8m0-7v7h7'
+  };
+  const ns = 'http://www.w3.org/2000/svg';
+  const pattern = /([↗→←↑↓↘↖↙])[\uFE0E\uFE0F]?/g;
+  function arrow(glyph) {
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'inline-vector-arrow');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.style.cssText = 'display:inline-block;width:.9em;height:.9em;max-width:none;flex:none;vertical-align:-.06em;overflow:visible;pointer-events:none';
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', paths[glyph]);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.35');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.append(path);
+    return svg;
+  }
+  document.querySelectorAll('a, button, [role="button"]').forEach(control => {
+    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.parentElement?.closest('svg, script, style') && /[↗→←↑↓↘↖↙]/.test(node.data)) nodes.push(node);
+    }
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      let cursor = 0;
+      for (const match of node.data.matchAll(pattern)) {
+        fragment.append(document.createTextNode(node.data.slice(cursor, match.index)), arrow(match[1]));
+        cursor = match.index + match[0].length;
+      }
+      fragment.append(document.createTextNode(node.data.slice(cursor)));
+      node.replaceWith(fragment);
+    }
+  });
+})();
