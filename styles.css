@@ -232,3 +232,39 @@ html,body{background-color:var(--paper);}
 .outcome-fill.before{background:#a29e97;}
 .outcome-fill.after{background:#565550;}
 .gallery-track{scrollbar-color:#aaa59d transparent;}
+
+
+/* Shared horizontal editorial galleries — quiet controls and a soft trailing edge. */
+.gallery-track{scrollbar-width:none;-ms-overflow-style:none;--gallery-fade:clamp(28px,5vw,72px);}
+.gallery-track::-webkit-scrollbar{display:none;}
+.gallery-track.gallery-has-next{
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - var(--gallery-fade)),transparent 100%);
+}
+.gallery-controls{gap:4px;}
+.gallery-instruction{margin-right:14px;}
+.gallery-controls button{border:0;border-radius:0;background:none;width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--ink);transition:color .2s,opacity .2s;}
+.gallery-controls button svg{width:23px;height:23px;transition:transform .2s ease;}
+.gallery-controls button:hover:not(:disabled){color:var(--accent);opacity:.72;}
+.gallery-prev:hover:not(:disabled) svg{transform:translateX(-2px);}
+.gallery-next:hover:not(:disabled) svg{transform:translateX(2px);}
+.gallery-controls button:disabled{opacity:.24;}
+.gallery-controls button:focus-visible{outline-offset:0;}
+.project-exhibition .section-heading{margin-bottom:24px;}
+.project-exhibition .project-grid.gallery-track{display:flex;grid-template-columns:none;gap:clamp(25px,4.2vw,60px);align-items:stretch;padding-bottom:20px;}
+.project-exhibition .project.gallery-item{flex:0 0 auto;width:clamp(300px,38vw,480px);scroll-snap-align:start;}
+.project-exhibition .project .visual{margin-bottom:18px;}
+.project-exhibition .project-meta{border-top:1px solid var(--line);padding-top:13px;margin-top:0;}
+.project-exhibition .project h3{font-size:clamp(23px,2.6vw,32px);}
+.project-exhibition .project-desc{max-width:45ch;}
+.project-exhibition .paper-cover strong{font-size:clamp(18px,2.8vw,36px);}
+@media(max-width:760px){
+  .gallery-track{--gallery-fade:clamp(24px,8vw,42px);}
+  .gallery-controls button{width:44px;height:44px;}
+  .project-exhibition .project.gallery-item{width:min(78vw,420px);}
+  .project-exhibition .project h3{font-size:25px;}
+  .project-exhibition .paper-cover strong{font-size:clamp(17px,4.8vw,31px);}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery-controls button,.gallery-controls button svg{transition:none;}
+}
